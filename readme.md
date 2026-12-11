@@ -13,3 +13,21 @@ Credit to the authors and contributors of the external libraries used:
   UpdateChecker by technicjelle
 
 Thanks to Glint for the icon.
+
+## To build
+You must have [Just](https://github.com/casey/just) and [Gradle](https://gradle.org) installed with path variables.
+Justfile is designed for git bash on windows. (might work elsewhere but i doubt it)
+
+for release builds use:
+```bash
+just build
+```
+
+for debug builds use either:
+```bash
+just test
+```
+or if you dont want it to run immediately:
+```bash
+just debug
+```
