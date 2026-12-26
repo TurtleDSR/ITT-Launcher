@@ -622,6 +622,7 @@ public final class Process {
 
       //clean scripts
       FileHelper.deleteSubfolders(getGameDirectory() + "Nuts/Script/");
+      FileHelper.deleteASFiles(getGameDirectory() + "Nuts/Script/");
       installBackup(Main.getResourceAsStream("mods/Default.zip"));
 
       //clean paks - we do this last because the engine holds on to paks for a bit after closing.

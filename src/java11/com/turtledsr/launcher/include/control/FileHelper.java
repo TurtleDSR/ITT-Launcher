@@ -1,6 +1,7 @@
 package com.turtledsr.launcher.include.control;
 
 import java.io.IOException;
+import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -88,6 +89,18 @@ public final class FileHelper {
           Logs.logError("Failed to delete " + path + ": " + e.getMessage(), "FileHelper");
         }
     });
+  }
+
+  public static void deleteASFiles(String filepath) throws IOException {
+    Path root = Paths.get(filepath);
+
+    try (DirectoryStream<Path> stream = Files.newDirectoryStream(root, "*.as")) {
+      for (Path entry : stream) {
+        if (Files.isRegularFile(entry)) {
+          Files.deleteIfExists(entry);
+        }
+      }
+    }
   }
 
   private static void deleteContents(Path proxy) throws IOException {
