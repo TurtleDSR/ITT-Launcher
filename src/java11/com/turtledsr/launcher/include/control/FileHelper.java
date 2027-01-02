@@ -74,6 +74,20 @@ public final class FileHelper {
     }
   }
 
+  public static void deleteSubfoldersAndFiles(String filepath) throws IOException {
+    deleteSubfolders(filepath);
+
+    Path root = Paths.get(filepath);
+
+    try (DirectoryStream<Path> stream = Files.newDirectoryStream(root, "*.*")) {
+      for (Path entry : stream) {
+        if (Files.isRegularFile(entry)) {
+          Files.deleteIfExists(entry);
+        }
+      }
+    }
+  }
+
   public static void deleteSubfolders(String filepath) throws IOException {
     Path root = Paths.get(filepath);
 

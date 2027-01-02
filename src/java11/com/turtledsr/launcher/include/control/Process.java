@@ -626,6 +626,7 @@ public final class Process {
       Logs.log("Cleaning scripts folder", "PROCESS");
 
       //clean scripts
+      FileHelper.deleteSubfoldersAndFiles(getGameDirectory() + "Nuts/Mods/");
       FileHelper.deleteSubfolders(getGameDirectory() + "Nuts/Script/");
       FileHelper.deleteASFiles(getGameDirectory() + "Nuts/Script/");
       installBackup(Main.getResourceAsStream("mods/Default.zip"));
