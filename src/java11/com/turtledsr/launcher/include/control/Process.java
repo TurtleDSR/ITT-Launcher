@@ -118,7 +118,7 @@ public final class Process {
     return 0;
   }
 
-  public static void launchItTakesTwoEx() { //launches with all current launcher settings and returns status
+  public static void launchItTakesTwoEx() { //launches with all current launcher settings
     boolean mods = false;
 
     if(ToggleModsButton.toggled) {
@@ -165,6 +165,11 @@ public final class Process {
             disableScriptCache();
             
             ModLib context = new ModLib(getGameDirectory() + "Nuts/");
+            
+            //define builtin macros
+            context.define("GAME", "It Takes Two");
+            context.define("LAUNCHER", "ITT Launcher");
+            context.define("IT_TAKES_TWO", "");
 
             //install mods
             for (int i = ModsListPanel.mods.size() - 1; i >= 0; i--) { //top mod gets final priority
